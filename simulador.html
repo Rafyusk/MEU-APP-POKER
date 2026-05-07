@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador - Poker App</title>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --accent: #27ae60;
+            --bg: #f4f7f6;
+            --sidebar-width: 260px;
+        }
+        
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; }
+        
+        /* Menu Lateral */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            height: 100vh; 
+            background: var(--primary); 
+            color: white; 
+            padding: 25px; 
+            position: fixed; 
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .sidebar h2 { font-size: 1.1rem; border-bottom: 1px solid #34495e; padding-bottom: 15px; margin-bottom: 20px; }
+        .nav-item { margin-bottom: 10px; }
+        .nav-link { display: block; color: #bdc3c7; text-decoration: none; padding: 12px 15px; border-radius: 5px; transition: 0.3s; cursor: pointer; }
+        .nav-link:hover { background: #34495e; color: white; }
+
+        /* Conteúdo Principal */
+        .main-content { 
+            margin-left: var(--sidebar-width); 
+            padding: 40px; 
+            width: calc(100% - var(--sidebar-width)); 
+        }
+
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 2px solid #ddd; 
+            padding-bottom: 20px; 
+            margin-bottom: 30px; 
+        }
+        
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            text-align: center;
+            border: 2px dashed #cbd5e0; /* Estilo de "em construção" */
+        }
+
+        .btn-logout { background: #c0392b; color: white; padding: 8px 18px; border-radius: 5px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>POKER APP v1.0</h2>
+        <nav>
+            <a href="/painel" class="nav-link">🏠 Início</a>
+            <div class="nav-item">
+                <a href="/ranges-chipev" class="nav-link">📊 ChipEV</a>
+            </div>
+            <div class="nav-item">
+                <a href="/ranges-icm" class="nav-link">🏆 ICM</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>🃏 Simulador de Poker</h1>
+            <a href="/logout" class="btn-logout">Sair</a>
+        </div>
+
+        <div class="card">
+            <h2 style="color: #7f8c8d;">Área do Simulador</h2>
+            <p style="color: #95a5a6; font-style: italic;">O motor de cálculos e exercícios está sendo preparado...</p>
+            <div style="margin: 20px auto; width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid var(--accent); border-radius: 50%; animation: spin 2s linear infinite;"></div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+
+</body>
+</html>

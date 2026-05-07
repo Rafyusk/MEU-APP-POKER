@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poker Training App</title>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --accent: #27ae60;
+            --bg: #f4f7f6;
+            --sidebar-width: 260px;
+        }
+        
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; }
+        
+        /* Menu Lateral Corrigido */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            height: 100vh; 
+            background: var(--primary); 
+            color: white; 
+            padding: 25px; 
+            position: fixed; 
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .sidebar h2 { 
+            font-size: 1.1rem; 
+            border-bottom: 1px solid #34495e; 
+            padding-bottom: 15px; 
+            margin-bottom: 20px; 
+        }
+        
+        .nav-item { margin-bottom: 10px; }
+        
+        .nav-link { 
+            display: block; 
+            color: #bdc3c7; 
+            text-decoration: none; 
+            padding: 12px 15px; 
+            border-radius: 5px; 
+            transition: 0.3s; 
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-link:hover { background: #34495e; color: white; }
+
+        /* Submenu */
+        .submenu { 
+            display: none; 
+            background: #2c3e50; 
+            border-radius: 5px; 
+            margin-top: 5px; 
+            padding-left: 10px; 
+        }
+        
+        .submenu a { 
+            display: block; 
+            color: #bdc3c7; 
+            text-decoration: none; 
+            padding: 10px; 
+            font-size: 0.9rem; 
+        }
+        
+        .submenu a:hover { color: var(--accent); }
+
+        /* Conteúdo Principal Ajustado para não cortar */
+        .main-content { 
+            margin-left: var(--sidebar-width); 
+            padding: 40px; 
+            width: calc(100% - var(--sidebar-width)); 
+        }
+
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 2px solid #ddd; 
+            padding-bottom: 20px; 
+            margin-bottom: 30px; 
+        }
+        
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+        }
+
+        .btn-logout { 
+            background: #c0392b; 
+            color: white; 
+            padding: 8px 18px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>POKER APP v1.0</h2>
+        <nav>
+            <div class="nav-item">
+                <div class="nav-link" onclick="toggleSubmenu('sub-ranges')">📊 Ranges ▾</div>
+                <div id="sub-ranges" class="submenu">
+                    <a href="/ranges-chipev">» ChipEV</a>
+                    <a href="/ranges-icm">» ICM</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="/simulador" class="nav-link">🃏 Simulador</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Painel de Treinamento</h1>
+            <a href="/logout" class="btn-logout">Sair</a>
+        </div>
+
+        <div class="card">
+            <h3>Olá, Rafael!</h3>
+            <p>Selecione uma categoria no menu lateral para visualizar seus ranges ou iniciar o simulador.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubmenu(id) {
+            var menu = document.getElementById(id);
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
